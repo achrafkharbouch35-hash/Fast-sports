@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -22,7 +21,7 @@ body {
   overflow-x: hidden;
 }
 a { text-decoration: none; color: inherit; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
 
 /* BANDEAU */
@@ -426,7 +425,7 @@ button, input { font: inherit; }
 .search-box span { font-size: 22px; color: var(--orange); }
 .search-box input { border: 0; outline: 0; width: 100%; font-size: 11px; background: transparent; }
 
-/* GRILLE PRODUITS : 4 PC, 2 TABLETTE ET 2 MOBILE */
+/* GRILLE PRODUITS */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -475,6 +474,37 @@ button, input { font: inherit; }
 .order-btn:hover { background: var(--orange); color: #fff; }
 .empty-state { grid-column: 1 / -1; text-align: center; color: #888; padding: 40px; }
 .products-hint { font-size: 10px; color: #999; margin: 20px 0 0; }
+
+/* CHOIX DES TAILLES */
+.size-selector {
+  margin: 12px 0;
+  min-width: 0;
+}
+.size-selector label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 7px;
+}
+.product-size {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid #eee2d7;
+  border-radius: 6px;
+  background: #fffaf5;
+  color: #333;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+  transition: .2s;
+}
+.product-size:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px #f9731620;
+}
 
 /* BANDE PROMOTIONNELLE */
 .promo-band { background: #ff8a32; color: #fff; overflow: hidden; }
@@ -686,6 +716,8 @@ button, input { font: inherit; }
   }
   .filter-btn { white-space: nowrap; }
   .search-box { width: 100%; }
+
+  /* CONSERVATION DE 2 PRODUITS PAR LIGNE SUR MOBILE */
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 11px;
@@ -696,6 +728,9 @@ button, input { font: inherit; }
   .product-info p { font-size: 9px; }
   .product-price { font-size: 13px; }
   .order-btn { font-size: 9px; padding: 8px; }
+
+  .size-selector label { font-size: 9px; }
+  .product-size { font-size: 10px; padding: 9px 5px; }
 
   .promo-inner { padding: 42px 0; min-height: 0; display: block; }
   .promo-inner h2 { font-size: 40px; }
@@ -716,11 +751,13 @@ button, input { font: inherit; }
   .whatsapp-float span:last-child { font-size: 10px; }
 }
 
-/* PETITS TÉLÉPHONES : TOUJOURS 2 PRODUITS PAR LIGNE */
+/* PETITS TÉLÉPHONES */
 @media (max-width: 380px) {
   .hero h1 { font-size: 49px; }
   .category-card { height: 175px; }
   .category-title { font-size: 21px; }
+
+  /* TOUJOURS 2 PRODUITS PAR LIGNE */
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-image { height: 135px; }
   .product-bottom { align-items: flex-start; flex-direction: column; }
@@ -728,6 +765,7 @@ button, input { font: inherit; }
   .product-info { padding: 10px; }
   .product-info h3 { font-size: 11px; }
   .product-price { font-size: 12px; }
+  .product-size { font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
