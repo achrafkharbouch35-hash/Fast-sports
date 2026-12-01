@@ -53,7 +53,7 @@ const products = [
     category: "Bowling",
     price: "Nous contacter",
     description: "Accessoires pour compléter ton équipement de bowling.",
-    image: "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?auto=format&fit=crop&w=700&q=80",
+    image: "pm.jpg",
     sizes: []
   },
   {
