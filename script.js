@@ -54,7 +54,7 @@ const products = [
     category: "Bowling",
     price: "Nous contacter",
     description: "Accessoires pour compléter ton équipement de bowling.",
-    image: "pm.jpeg",
+    image: "pm.jpg",
     sizes: []
   },
   {
