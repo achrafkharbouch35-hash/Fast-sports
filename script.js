@@ -1,1 +1,581 @@
+/*
+  FAST-SPORTS — SCRIPT COMPLET
 
+  WhatsApp : 212631974574
+  Panier : ajout, quantités, suppression et commande WhatsApp.
+*/
+
+const WHATSAPP_NUMBER = "212631974574";
+
+const products = [
+  {
+    name: "Dobok Taekwondo",
+    category: "Taekwondo",
+    price: "À partir de 250 DH",
+    description: "Tenue de taekwondo pour entraînement et pratique.",
+    image: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=700&q=80",
+    sizes: ["110 cm", "120 cm", "130 cm", "140 cm", "150 cm", "160 cm", "170 cm", "180 cm", "190 cm"]
+  },
+  {
+    name: "Gants de kickboxing",
+    category: "Kickboxing",
+    price: "À partir de 180 DH",
+    description: "Gants conçus pour les séances de frappe.",
+    image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=700&q=80",
+    sizes: ["8 oz", "10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+  {
+    name: "Ballon de football",
+    category: "Football",
+    price: "À partir de 120 DH",
+    description: "Ballon pour les entraînements et les matchs.",
+    image: "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?auto=format&fit=crop&w=700&q=80",
+    sizes: ["Taille 3", "Taille 4", "Taille 5"]
+  },
+  {
+    name: "Lunettes de natation",
+    category: "Natation",
+    price: "À partir de 90 DH",
+    description: "Lunettes confortables pour tes séances en piscine.",
+    image: "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=700&q=80",
+    sizes: ["Enfant", "Adulte", "Taille unique"]
+  },
+  {
+    name: "Haltères fitness",
+    category: "Musculation",
+    price: "À partir de 150 DH",
+    description: "Accessoires pratiques pour renforcer tes muscles.",
+    image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80",
+    sizes: ["2 kg", "4 kg", "5 kg", "8 kg", "10 kg"]
+  },
+  {
+    name: "Accessoires bowling",
+    category: "Bowling",
+    price: "Nous contacter",
+    description: "Accessoires pour compléter ton équipement de bowling.",
+    image: "pm.jpg",
+    sizes: []
+  },
+  {
+    name: "Protège-tibias",
+    category: "Kickboxing",
+    price: "À partir de 220 DH",
+    description: "Protection pour tes entraînements de combat.",
+    image: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80",
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    name: "Ballon de fitness",
+    category: "Musculation",
+    price: "À partir de 110 DH",
+    description: "Un accessoire polyvalent pour tes exercices.",
+    image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80",
+    sizes: ["55 cm", "65 cm", "75 cm"]
+  }
+];
+
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("productSearch");
+
+let activeCategory = "Tous";
+let cart = [];
+
+/* OUTILS */
+function makeWhatsAppLink(message) {
+  const number = WHATSAPP_NUMBER.replace(/\D/g, "");
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+function getProductPrice(product) {
+  const match = product.price.match(/[\d.]+/);
+  return match ? Number(match[0]) : null;
+}
+
+function formatPrice(value) {
+  return `${value.toLocaleString("fr-FR")} DH`;
+}
+
+/* CRÉER L'INTERFACE DU PANIER SANS MODIFIER HTML */
+function createCartInterface() {
+  const navWrap = document.querySelector(".nav-wrap");
+
+  if (!navWrap || document.getElementById("cartToggle")) return;
+
+  const cartButton = document.createElement("button");
+  cartButton.id = "cartToggle";
+  cartButton.className = "cart-toggle";
+  cartButton.type = "button";
+  cartButton.innerHTML = `
+    <span class="cart-icon">🛒</span>
+    <span class="cart-label">Panier</span>
+    <span class="cart-count" id="cartCount">0</span>
+  `;
+
+  const navCta = navWrap.querySelector(".nav-cta");
+  if (navCta) {
+    navWrap.insertBefore(cartButton, navCta);
+  } else {
+    navWrap.appendChild(cartButton);
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "cart-overlay";
+  overlay.id = "cartOverlay";
+
+  overlay.innerHTML = `
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <div>
+          <span class="cart-eyebrow">FAST-SPORTS</span>
+          <h2 id="cartTitle">Mon panier <span id="cartHeaderCount">(0)</span></h2>
+        </div>
+        <button type="button" class="cart-close" id="cartClose" aria-label="Fermer le panier">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total estimé</span>
+          <strong id="cartTotal">0 DH</strong>
+        </div>
+        <p class="cart-note">Le prix définitif et la disponibilité seront confirmés sur WhatsApp.</p>
+        <button type="button" class="cart-checkout" id="cartCheckout">
+          Commander sur WhatsApp ↗
+        </button>
+        <button type="button" class="cart-clear" id="cartClear">Vider le panier</button>
+      </div>
+    </aside>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById("cartToggle").addEventListener("click", openCart);
+  document.getElementById("cartClose").addEventListener("click", closeCart);
+
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeCart();
+  });
+
+  document.getElementById("cartItems").addEventListener("click", handleCartActions);
+
+  document.getElementById("cartCheckout").addEventListener("click", checkoutCart);
+  document.getElementById("cartClear").addEventListener("click", clearCart);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeCart();
+  });
+
+  updateCart();
+}
+
+/* AFFICHER LES PRODUITS */
+function renderProducts() {
+  const term = searchInput.value.trim().toLocaleLowerCase("fr");
+
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      activeCategory === "Tous" ||
+      product.category === activeCategory;
+
+    const textMatch =
+      `${product.name} ${product.category} ${product.description}`
+        .toLocaleLowerCase("fr")
+        .includes(term);
+
+    return categoryMatch && textMatch;
+  });
+
+  if (!filtered.length) {
+    productGrid.innerHTML = `
+      <div class="empty-state">
+        Aucun produit trouvé. Essaie une autre recherche.
+      </div>
+    `;
+    return;
+  }
+
+  productGrid.innerHTML = filtered.map((product, index) => {
+    const productIndex = products.indexOf(product);
+
+    return `
+      <article class="product-card"
+        style="animation:cardIn .45s ${index * 55}ms both">
+
+        <div class="product-image">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            loading="lazy"
+          >
+          <span class="product-category">${product.category}</span>
+        </div>
+
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+
+          ${
+            product.sizes && product.sizes.length
+              ? `
+                <div class="size-selector">
+                  <label for="size-${productIndex}">Choisir la taille</label>
+                  <select id="size-${productIndex}" class="product-size">
+                    <option value="">Sélectionner une taille</option>
+                    ${product.sizes.map(size =>
+                      `<option value="${size}">${size}</option>`
+                    ).join("")}
+                  </select>
+                </div>
+              `
+              : `
+                <div class="size-selector">
+                  <label>Article sans taille</label>
+                  <div class="no-size">Taille unique / accessoire</div>
+                </div>
+              `
+          }
+
+          <div class="product-bottom">
+            <span class="product-price">${product.price}</span>
+            <button
+              class="order-btn"
+              type="button"
+              data-add-cart="${productIndex}"
+            >
+              + Ajouter
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* AJOUTER AU PANIER */
+function addToCart(productIndex) {
+  const product = products[productIndex];
+  if (!product) return;
+
+  let selectedSize = "";
+
+  if (product.sizes && product.sizes.length > 0) {
+    const sizeSelect = document.getElementById(`size-${productIndex}`);
+
+    if (!sizeSelect || !sizeSelect.value) {
+      if (sizeSelect) {
+        sizeSelect.style.borderColor = "#f97316";
+        sizeSelect.focus();
+      }
+
+      alert("Veuillez choisir une taille avant d'ajouter ce produit au panier.");
+      return;
+    }
+
+    selectedSize = sizeSelect.value;
+  }
+
+  const existingItem = cart.find(item =>
+    item.productIndex === productIndex &&
+    item.size === selectedSize
+  );
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({
+      productIndex,
+      size: selectedSize,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+  openCart();
+}
+
+/* ACTIONS SUR LES CARTES PRODUITS */
+productGrid.addEventListener("click", event => {
+  const button = event.target.closest("[data-add-cart]");
+  if (!button) return;
+
+  addToCart(Number(button.dataset.addCart));
+});
+
+/* FILTRER LES PRODUITS */
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  activeCategory = button.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(filterButton => {
+    filterButton.classList.toggle(
+      "active",
+      filterButton === button
+    );
+  });
+
+  renderProducts();
+});
+
+/* RECHERCHE */
+searchInput.addEventListener("input", renderProducts);
+
+/* CATÉGORIES DEPUIS LA PAGE D'ACCUEIL */
+document.querySelectorAll("[data-category-link]").forEach(link => {
+  link.addEventListener("click", () => {
+    activeCategory = link.dataset.categoryLink;
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.filter === activeCategory
+      );
+    });
+
+    renderProducts();
+  });
+});
+
+/* OUVRIR ET FERMER LE PANIER */
+function openCart() {
+  const overlay = document.getElementById("cartOverlay");
+  if (!overlay) return;
+
+  overlay.classList.add("active");
+  document.body.classList.add("cart-open");
+}
+
+function closeCart() {
+  const overlay = document.getElementById("cartOverlay");
+  if (!overlay) return;
+
+  overlay.classList.remove("active");
+  document.body.classList.remove("cart-open");
+}
+
+/* METTRE À JOUR LE PANIER */
+function updateCart() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const countElement = document.getElementById("cartCount");
+  const headerCount = document.getElementById("cartHeaderCount");
+
+  if (countElement) countElement.textContent = count;
+  if (headerCount) headerCount.textContent = `(${count})`;
+
+  const itemsContainer = document.getElementById("cartItems");
+  if (!itemsContainer) return;
+
+  if (cart.length === 0) {
+    itemsContainer.innerHTML = `
+      <div class="cart-empty">
+        <span>🛒</span>
+        <h3>Ton panier est vide</h3>
+        <p>Ajoute des produits pour préparer ta commande.</p>
+        <button type="button" id="continueShopping">Découvrir les produits</button>
+      </div>
+    `;
+
+    const continueButton = document.getElementById("continueShopping");
+    if (continueButton) {
+      continueButton.addEventListener("click", () => {
+        closeCart();
+        document.getElementById("produits").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  } else {
+    itemsContainer.innerHTML = cart.map((item, index) => {
+      const product = products[item.productIndex];
+
+      return `
+        <div class="cart-item">
+          <img src="${product.image}" alt="${product.name}">
+          <div class="cart-item-info">
+            <h3>${product.name}</h3>
+            <p>${item.size ? `Taille : ${item.size}` : "Sans taille"}</p>
+            <strong>${product.price}</strong>
+
+            <div class="cart-item-controls">
+              <button type="button" data-cart-action="minus" data-index="${index}" aria-label="Diminuer">−</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-cart-action="plus" data-index="${index}" aria-label="Augmenter">+</button>
+              <button type="button" class="cart-remove" data-cart-action="remove" data-index="${index}">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const total = cart.reduce((sum, item) => {
+    const price = getProductPrice(products[item.productIndex]);
+    return sum + (price === null ? 0 : price * item.quantity);
+  }, 0);
+
+  const hasUnknownPrice = cart.some(item =>
+    getProductPrice(products[item.productIndex]) === null
+  );
+
+  const totalElement = document.getElementById("cartTotal");
+  if (totalElement) {
+    totalElement.textContent = hasUnknownPrice
+      ? `${formatPrice(total)} + articles à confirmer`
+      : formatPrice(total);
+  }
+
+  const checkoutButton = document.getElementById("cartCheckout");
+  const clearButton = document.getElementById("cartClear");
+
+  if (checkoutButton) checkoutButton.disabled = cart.length === 0;
+  if (clearButton) clearButton.disabled = cart.length === 0;
+}
+
+/* MODIFIER LES QUANTITÉS ET SUPPRIMER */
+function handleCartActions(event) {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+  const action = button.dataset.cartAction;
+  const item = cart[index];
+
+  if (!item) return;
+
+  if (action === "plus") {
+    item.quantity += 1;
+  }
+
+  if (action === "minus") {
+    item.quantity -= 1;
+
+    if (item.quantity <= 0) {
+      cart.splice(index, 1);
+    }
+  }
+
+  if (action === "remove") {
+    cart.splice(index, 1);
+  }
+
+  updateCart();
+}
+
+/* VIDER LE PANIER */
+function clearCart() {
+  if (!cart.length) return;
+
+  if (confirm("Veux-tu vraiment vider ton panier ?")) {
+    cart = [];
+    updateCart();
+  }
+}
+
+/* ENVOYER LA COMMANDE COMPLÈTE SUR WHATSAPP */
+function checkoutCart() {
+  if (!cart.length) return;
+
+  let total = 0;
+  let hasUnknownPrice = false;
+
+  let message = "Bonjour FAST-SPORTS ! Je souhaite commander les articles suivants :\n\n";
+
+  cart.forEach((item, index) => {
+    const product = products[item.productIndex];
+    const price = getProductPrice(product);
+
+    message += `${index + 1}. ${product.name}\n`;
+    message += `Catégorie : ${product.category}\n`;
+
+    if (item.size) {
+      message += `Taille : ${item.size}\n`;
+    }
+
+    message += `Quantité : ${item.quantity}\n`;
+    message += `Prix indiqué : ${product.price}\n\n`;
+
+    if (price === null) {
+      hasUnknownPrice = true;
+    } else {
+      total += price * item.quantity;
+    }
+  });
+
+  message += `Total estimé : ${formatPrice(total)}`;
+
+  if (hasUnknownPrice) {
+    message += " + articles dont le prix reste à confirmer";
+  }
+
+  message += "\n\nMerci de confirmer la disponibilité et le prix final.";
+
+  window.open(
+    makeWhatsAppLink(message),
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+/* WHATSAPP GÉNÉRAL */
+document.querySelectorAll("[data-whatsapp-general]").forEach(link => {
+  link.href = makeWhatsAppLink(
+    "Bonjour FAST-SPORTS ! Je souhaite avoir des informations sur vos produits."
+  );
+
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+});
+
+/* MENU MOBILE */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const open = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* ANNÉE AUTOMATIQUE */
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* ANIMATIONS AU DÉFILEMENT */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* ANIMATION DES CARTES */
+const cardAnimation = document.createElement("style");
+cardAnimation.textContent = `
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+`;
+document.head.appendChild(cardAnimation);
+
+/* INITIALISATION */
+createCartInterface();
+renderProducts();
