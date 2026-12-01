@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --orange: #f97316;
-  --orange-dark: #e85d04;
+  --orange: #1677e8;
+  --orange-dark: #0756b5;
   --ink: #171717;
   --muted: #6b7280;
-  --cream: #fffaf5;
-  --line: #eee7df;
+  --cream: #f4f8ff;
+  --line: #e1eaf5;
   --white: #fff;
   --green: #20bd69;
 }
