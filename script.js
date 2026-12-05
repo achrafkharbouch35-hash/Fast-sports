@@ -118,7 +118,7 @@ const products = [
     price: "180",
     description: "Cibles de frappe noires et rouges.",
     image: "a2.jpeg",
-    sizes: [-]
+    sizes: []
   },
    {
     name: "Pattes RDX",
@@ -126,7 +126,7 @@ const products = [
     price: "180",
     description: "Cibles de frappe noires et rouges blanches .",
     image: "a3.jpeg",
-    sizes: [-]
+    sizes: []
   },
   {
     name: "Paos Baklee",
