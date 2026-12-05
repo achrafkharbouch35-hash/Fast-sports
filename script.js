@@ -16,13 +16,157 @@ const products = [
     image: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=700&q=80",
     sizes: ["110 cm", "120 cm", "130 cm", "140 cm", "150 cm", "160 cm", "170 cm", "180 cm", "190 cm"]
   },
-  {
-    name: "Gants de kickboxing",
+    {
+    name: "Gants de boxe pro wolon",
     category: "Kickboxing",
-    price: "À partir de 180 DH",
-    description: "Gants conçus pour les séances de frappe.",
-    image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=700&q=80",
-    sizes: ["8 oz", "10 oz", "12 oz", "14 oz", "16 oz"]
+    price: "270",
+    description: "Gants bleus avec fermeture au poignet.",
+    image: "i.jpeg",
+    sizes: ["10 oz", "12 oz", "14 oz"]
+  },
+  {
+    name: "Gants de boxe pro wolon",
+    category: "Kickboxing",
+    price: "270",
+    description: "Gants rouges avec fermeture au poignet.",
+    image: "i2.jpeg",
+    sizes: ["10 oz", "12 oz", "14 oz"]
+  },
+   {
+    name: "Gants de boxe pro wolon",
+    category: "Kickboxing",
+    price: "270",
+    description: "Gants noirs avec fermeture au poignet.",
+    image: "i3.jpeg",
+    sizes: ["10 oz", "12 oz", "14 oz"]
+  },
+   {
+    name: "Gants de boxe baklee",
+    category: "Kickboxing",
+    price: "170",
+    description: "Gants bleus avec fermeture au poignet.",
+    image: "o.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
+  },
+  {
+    name: "Gants de boxe baklee",
+    category: "Kickboxing",
+    price: "170",
+    description: "Gants rouges avec fermeture au poignet.",
+    image: "o2.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
+  },
+  {
+    name: "Gants de boxe baklee",
+    category: "Kickboxing",
+    price: "170",
+    description: "Gants noirs avec fermeture au poignet.",
+    image: "o3.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
+  },
+   {
+    name: "Gants de boxe venum",
+    category: "Kickboxing",
+    price: "250",
+    description: "Gants noirs avec fermeture au poignet.",
+    image: "p.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+   {
+    name: "Gants de boxe venum",
+    category: "Kickboxing",
+    price: "250",
+    description: "Gants noirs avec fermeture au poignet.",
+    image: "p2.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+  {
+    name: "Gants de boxe venum",
+    category: "Kickboxing",
+    price: "250",
+    description: "Gants vert miliaire avec fermeture au poignet.",
+    image: "p3.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+  {
+    name: "Gants de boxe venum",
+    category: "Kickboxing",
+    price: "250",
+    description: "Gants vert miliaire avec fermeture au poignet.",
+    image: "p4.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+  {
+    name: "Gants de boxe venum",
+    category: "Kickboxing",
+    price: "250",
+    description: "Gants noirs rouges avec fermeture au poignet.",
+    image: "p5.jpeg",
+    sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
+  },
+  {
+    name: "Pattes d'ours Ghost",
+    category: "Kickboxing",
+    price: "180",
+    description: "Cibles de frappe noires et blanches.",
+    image: "a.jpeg",
+    sizes: []
+  },
+   {
+    name: "Pattes d'ours Ghost",
+    category: "Kickboxing",
+    price: "180",
+    description: "Cibles de frappe noires et rouges.",
+    image: "a2.jpeg",
+    sizes: [-]
+  },
+   {
+    name: "Pattes RDX",
+    category: "Kickboxing",
+    price: "180",
+    description: "Cibles de frappe noires et rouges blanches .",
+    image: "a3.jpeg",
+    sizes: [-]
+  },
+  {
+    name: "Paos Baklee",
+    category: "Kickboxing",
+    price: "270",
+    description: "Boucliers de frappe pour coups de pied et de poing.",
+    image: "d.jpeg",
+    sizes: []
+  },
+  {
+    name: "Casque de taekwondo Star bleu",
+    category: "Taekwondo",
+    price: "150",
+    description: "Protection de la tête avec sangle sous le menton.",
+    image: "c.jpg",
+    sizes: ["S", "M", "L"]
+  },
+  {
+    name: "Casque de taekwondo Star rouge",
+    category: "Taekwondo",
+    price: "150",
+    description: "Protection de la tête avec sangle sous le menton.",
+    image: "c1.jpg",
+    sizes: ["S", "M", "L"]
+  },
+  {
+    name: "Protège-avant-bras et tibias Fafa",
+    category: "Taekwondo",
+    price: "150",
+    description: "Protections blanches à sangles élastiques.",
+    image: "n.jpg",
+    sizes: ["S", "M", "L"]
+  },
+  {
+    name: "Mitaines et protège-pieds taekwondo",
+    category: "Taekwondo",
+    price: "150",
+    description: "Protections pour les mains et les pieds.",
+    image: "n2.jpg",
+    sizes: ["S", "M", "L", "XL"]
   },
   {
     name: "Ballon de football",
