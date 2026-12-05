@@ -141,7 +141,7 @@ const products = [
     category: "Taekwondo",
     price: "150",
     description: "Protection de la tête avec sangle sous le menton.",
-    image: "c.jpg",
+    image: "c.jpeg",
     sizes: ["S", "M", "L"]
   },
   {
@@ -149,7 +149,7 @@ const products = [
     category: "Taekwondo",
     price: "150",
     description: "Protection de la tête avec sangle sous le menton.",
-    image: "c1.jpg",
+    image: "c1.jpeg",
     sizes: ["S", "M", "L"]
   },
   {
@@ -157,7 +157,7 @@ const products = [
     category: "Taekwondo",
     price: "150",
     description: "Protections blanches à sangles élastiques.",
-    image: "n.jpg",
+    image: "n.jpeg",
     sizes: ["S", "M", "L"]
   },
   {
@@ -165,7 +165,7 @@ const products = [
     category: "Taekwondo",
     price: "150",
     description: "Protections pour les mains et les pieds.",
-    image: "n2.jpg",
+    image: "n2.jpeg",
     sizes: ["S", "M", "L", "XL"]
   },
   {
