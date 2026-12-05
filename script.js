@@ -201,14 +201,6 @@ const products = [
     sizes: []
   },
   {
-    name: "Protège-tibias",
-    category: "Kickboxing",
-    price: "À partir de 220 DH",
-    description: "Protection pour tes entraînements de combat.",
-    image: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80",
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
     name: "Ballon de fitness",
     category: "Musculation",
     price: "À partir de 110 DH",
