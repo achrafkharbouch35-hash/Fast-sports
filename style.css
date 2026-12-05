@@ -350,3 +350,5 @@ body.cart-open { overflow: hidden; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+.product-image, .product-image img, .cart-item > img { background: #fff; }
+.product-image img, .cart-item > img { object-fit: contain; }
