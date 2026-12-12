@@ -225,14 +225,6 @@ const products = [
     sizes: ["S", "M", "L", "XL"]
   },
   {
-    name: "Ballon de football",
-    category: "Football",
-    price: "À partir de 120 DH",
-    description: "Ballon pour les entraînements et les matchs.",
-    image: "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?auto=format&fit=crop&w=700&q=80",
-    sizes: ["Taille 3", "Taille 4", "Taille 5"]
-  },
-  {
     name: "Lunettes de natation",
     category: "Natation",
     price: "À partir de 90 DH",
