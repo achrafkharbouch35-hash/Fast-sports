@@ -8,6 +8,62 @@
 const WHATSAPP_NUMBER = "212631974574";
 
 const products = [
+   {
+    name: "Cônes d'entraînement FAFA 23 cm",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Lot de 6 cônes percés, 23 cm, en couleurs fluo.",
+    image: "f1.jpeg",
+    sizes: []
+  },
+  {
+    name: "Marqueurs triangulaires FAFA",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Set de 40 marqueurs triangulaires de 18 cm, 4 couleurs.",
+    image: "f2.jpeg",
+    sizes: []
+  },
+  {
+    name: "Disques d'entraînement FAFA 20x8 cm",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Lot de 10 disques à fentes, couleurs très visibles.",
+    image: "f3.jpeg",
+    sizes: []
+  },
+  {
+    name: "Cônes Helix FAFA 6 pouces",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Lot de 10 cônes ajourés, stables et résistants.",
+    image: "f4.jpeg",
+    sizes: []
+  },
+  {
+    name: "Mini haies d'entraînement",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Haies pour exercices de vitesse et de coordination.",
+    image: "f5.jpeg",
+    sizes: []
+  },
+  {
+    name: "Échelle d'agilité",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Échelle de rythme pour travailler appuis et vitesse.",
+    image: "f6.jpeg",
+    sizes: []
+  },
+  {
+    name: "Disques plats multicolores avec support",
+    category: "Football",
+    price: "Nous contacter",
+    description: "Lot de disques plats de marquage avec support de transport.",
+    image: "f7.jpeg",
+    sizes: []
+  },
   {
     name: "Dobok Taekwondo",
     category: "Taekwondo",
@@ -19,7 +75,7 @@ const products = [
     {
     name: "Gants de boxe pro wolon",
     category: "Kickboxing",
-    price: "270",
+    price: "270 DH",
     description: "Gants bleus avec fermeture au poignet.",
     image: "i.jpeg",
     sizes: ["10 oz", "12 oz", "14 oz"]
@@ -27,7 +83,7 @@ const products = [
   {
     name: "Gants de boxe pro wolon",
     category: "Kickboxing",
-    price: "270",
+    price: "270 DH",
     description: "Gants rouges avec fermeture au poignet.",
     image: "i2.jpeg",
     sizes: ["10 oz", "12 oz", "14 oz"]
@@ -35,7 +91,7 @@ const products = [
    {
     name: "Gants de boxe pro wolon",
     category: "Kickboxing",
-    price: "270",
+    price: "270 DH",
     description: "Gants noirs avec fermeture au poignet.",
     image: "i3.jpeg",
     sizes: ["10 oz", "12 oz", "14 oz"]
@@ -43,7 +99,7 @@ const products = [
    {
     name: "Gants de boxe baklee",
     category: "Kickboxing",
-    price: "170",
+    price: "170 DH",
     description: "Gants bleus avec fermeture au poignet.",
     image: "o.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
@@ -51,7 +107,7 @@ const products = [
   {
     name: "Gants de boxe baklee",
     category: "Kickboxing",
-    price: "170",
+    price: "170 DH",
     description: "Gants rouges avec fermeture au poignet.",
     image: "o2.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
@@ -59,7 +115,7 @@ const products = [
   {
     name: "Gants de boxe baklee",
     category: "Kickboxing",
-    price: "170",
+    price: "170 DH",
     description: "Gants noirs avec fermeture au poignet.",
     image: "o3.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz"]
@@ -67,7 +123,7 @@ const products = [
    {
     name: "Gants de boxe venum",
     category: "Kickboxing",
-    price: "250",
+    price: "250 DH",
     description: "Gants noirs avec fermeture au poignet.",
     image: "p.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
@@ -75,7 +131,7 @@ const products = [
    {
     name: "Gants de boxe venum",
     category: "Kickboxing",
-    price: "250",
+    price: "250 DH",
     description: "Gants noirs avec fermeture au poignet.",
     image: "p2.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
@@ -83,7 +139,7 @@ const products = [
   {
     name: "Gants de boxe venum",
     category: "Kickboxing",
-    price: "250",
+    price: "250 DH",
     description: "Gants vert miliaire avec fermeture au poignet.",
     image: "p3.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
@@ -91,7 +147,7 @@ const products = [
   {
     name: "Gants de boxe venum",
     category: "Kickboxing",
-    price: "250",
+    price: "250 DH",
     description: "Gants vert miliaire avec fermeture au poignet.",
     image: "p4.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
@@ -99,7 +155,7 @@ const products = [
   {
     name: "Gants de boxe venum",
     category: "Kickboxing",
-    price: "250",
+    price: "250 DH",
     description: "Gants noirs rouges avec fermeture au poignet.",
     image: "p5.jpeg",
     sizes: ["6 oz","8 oz","10 oz", "12 oz", "14 oz", "16 oz"]
@@ -107,7 +163,7 @@ const products = [
   {
     name: "Pattes d'ours Ghost",
     category: "Kickboxing",
-    price: "180",
+    price: "180 DH",
     description: "Cibles de frappe noires et blanches.",
     image: "a.jpeg",
     sizes: []
@@ -115,7 +171,7 @@ const products = [
    {
     name: "Pattes d'ours Ghost",
     category: "Kickboxing",
-    price: "180",
+    price: "180 DH",
     description: "Cibles de frappe noires et rouges.",
     image: "a2.jpeg",
     sizes: []
@@ -123,7 +179,7 @@ const products = [
    {
     name: "Pattes RDX",
     category: "Kickboxing",
-    price: "180",
+    price: "180 DH",
     description: "Cibles de frappe noires et rouges blanches .",
     image: "a3.jpeg",
     sizes: []
@@ -131,7 +187,7 @@ const products = [
   {
     name: "Paos Baklee",
     category: "Kickboxing",
-    price: "270",
+    price: "270 DH",
     description: "Boucliers de frappe pour coups de pied et de poing.",
     image: "d.jpeg",
     sizes: []
@@ -139,7 +195,7 @@ const products = [
   {
     name: "Casque de taekwondo Star bleu",
     category: "Taekwondo",
-    price: "150",
+    price: "150 DH",
     description: "Protection de la tête avec sangle sous le menton.",
     image: "c.jpeg",
     sizes: ["S", "M", "L"]
@@ -147,7 +203,7 @@ const products = [
   {
     name: "Casque de taekwondo Star rouge",
     category: "Taekwondo",
-    price: "150",
+    price: "150 DH",
     description: "Protection de la tête avec sangle sous le menton.",
     image: "c1.jpeg",
     sizes: ["S", "M", "L"]
@@ -155,7 +211,7 @@ const products = [
   {
     name: "Protège-avant-bras et tibias Fafa",
     category: "Taekwondo",
-    price: "150",
+    price: "150 DH",
     description: "Protections blanches à sangles élastiques.",
     image: "n.jpeg",
     sizes: ["S", "M", "L"]
@@ -163,7 +219,7 @@ const products = [
   {
     name: "Mitaines et protège-pieds taekwondo",
     category: "Taekwondo",
-    price: "150",
+    price: "150 DH",
     description: "Protections pour les mains et les pieds.",
     image: "n2.jpeg",
     sizes: ["S", "M", "L", "XL"]
