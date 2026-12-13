@@ -11,7 +11,7 @@ const products = [
    {
     name: "Cônes d'entraînement FAFA 23 cm",
     category: "Football",
-    price: "Nous contacter",
+    price: "100 DH",
     description: "Lot de 6 cônes percés, 23 cm, en couleurs fluo.",
     image: "f1.jpeg",
     sizes: []
@@ -19,7 +19,7 @@ const products = [
   {
     name: "Marqueurs triangulaires FAFA",
     category: "Football",
-    price: "Nous contacter",
+    price: "100 DH",
     description: "Set de 40 marqueurs triangulaires de 18 cm, 4 couleurs.",
     image: "f2.jpeg",
     sizes: []
@@ -27,7 +27,7 @@ const products = [
   {
     name: "Disques d'entraînement FAFA 20x8 cm",
     category: "Football",
-    price: "Nous contacter",
+    price: "100 DH",
     description: "Lot de 10 disques à fentes, couleurs très visibles.",
     image: "f3.jpeg",
     sizes: []
@@ -35,7 +35,7 @@ const products = [
   {
     name: "Cônes Helix FAFA 6 pouces",
     category: "Football",
-    price: "Nous contacter",
+    price: "100 DH",
     description: "Lot de 10 cônes ajourés, stables et résistants.",
     image: "f4.jpeg",
     sizes: []
@@ -43,7 +43,7 @@ const products = [
   {
     name: "Mini haies d'entraînement",
     category: "Football",
-    price: "Nous contacter",
+    price: "35 DH",
     description: "Haies pour exercices de vitesse et de coordination.",
     image: "f5.jpeg",
     sizes: []
@@ -51,7 +51,7 @@ const products = [
   {
     name: "Échelle d'agilité",
     category: "Football",
-    price: "Nous contacter",
+    price: "150 DH",
     description: "Échelle de rythme pour travailler appuis et vitesse.",
     image: "f6.jpeg",
     sizes: []
@@ -59,7 +59,7 @@ const products = [
   {
     name: "Disques plats multicolores avec support",
     category: "Football",
-    price: "Nous contacter",
+    price: "130 DH",
     description: "Lot de disques plats de marquage avec support de transport.",
     image: "f7.jpeg",
     sizes: []
