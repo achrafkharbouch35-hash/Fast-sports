@@ -64,14 +64,6 @@ const products = [
     image: "f7.jpeg",
     sizes: []
   },
-  {
-    name: "Dobok Taekwondo",
-    category: "Taekwondo",
-    price: "À partir de 250 DH",
-    description: "Tenue de taekwondo pour entraînement et pratique.",
-    image: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=700&q=80",
-    sizes: ["110 cm", "120 cm", "130 cm", "140 cm", "150 cm", "160 cm", "170 cm", "180 cm", "190 cm"]
-  },
     {
     name: "Gants de boxe pro wolon",
     category: "Kickboxing",
