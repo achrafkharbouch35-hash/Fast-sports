@@ -8,6 +8,86 @@
 const WHATSAPP_NUMBER = "212631974574";
 
 const products = [
+  {
+    name: "Protège-tibias et pieds Ghost Wolon rouge",
+    category: "Kickboxing",
+    price: "250 DH",
+    description: "Protection rouge pour les tibias et les pieds.",
+    image: "pt1.jpeg",
+    sizes: []
+  },
+  {
+    name: "Protège-tibias et pieds Ghost Wolon orange",
+    category: "Kickboxing",
+    price: "250 DH",
+    description: "Protection orange pour les tibias et les pieds.",
+    image: "pt2.jpeg",
+    sizes: []
+  },
+  {
+    name: "Protège-tibias et pieds Ghost Wolon bleu",
+    category: "Kickboxing",
+    price: "250 DH",
+    description: "Protection bleue pour les tibias et les pieds.",
+    image: "pt3.jpeg",
+    sizes: []
+  },
+  {
+    name: "Protège-tibias et pieds Ghost Wolon jaune",
+    category: "Kickboxing",
+    price: "250 DH",
+    description: "Protection jaune fluo pour les tibias et les pieds.",
+    image: "pt4.jpeg",
+    sizes: []
+  },
+  {
+    name: "Bandes de boxe FAFA 5 m",
+    category: "Kickboxing",
+    price: "50 DH",
+    description: "Bandes de maintien de 5 m. Couleurs : bleu, noir ou rouge.",
+    image: "b1.jpeg",
+    sizes: ["Bleu", "Noir", "Rouge"]
+  },
+  {
+    name: "Bandes de boxe Pakka / Baklee 3,5 m",
+    category: "Kickboxing",
+    price: "35 DH",
+    description: "Bandes de maintien de 3,5 m, plusieurs couleurs.",
+    image: "b2.jpeg",
+    sizes: ["Blanc Pakka", "Bleu Pakka", "Rouge Pakka", "Noir Baklee"]
+  },
+  {
+    name: "Gants MMA FAFA rouges",
+    category: "Kickboxing",
+    price: "150 DH",
+    description: "Mitaines rouges à doigts ouverts avec fermeture au poignet.",
+    image: "m1.jpeg",
+    sizes: []
+  },
+  {
+    name: "Gants MMA FAFA bleus",
+    category: "Kickboxing",
+    price: "150 DH",
+    description: "Mitaines bleues à doigts ouverts avec fermeture au poignet.",
+    image: "m2.jpeg",
+    sizes: []
+  },
+  {
+    name: "Gilet de running",
+    category: "Running",
+    price: "140 DH",
+    description: "Gilet noir avec poches et bandes réfléchissantes.",
+    image: "gi.jpeg",
+    sizes: []
+  },
+    {
+    name: "Rouleau de massage FAFA",
+    category: "Musculation",
+    price: "130 DH",
+    description: "Rouleau à picots pour le massage et la récupération musculaire.",
+    image: "r1.jpeg",
+    sizes: ["Orange", "Violet"]
+  },
    {
     name: "Cônes d'entraînement FAFA 23 cm",
     category: "Football",
