@@ -9,6 +9,46 @@ const WHATSAPP_NUMBER = "212631974574";
 
 const products = [
   {
+    name: "Ensemble t-shirt + short RWS noir et rouge",
+    category: "Kickboxing",
+    price: "150 DH",
+    description: "Ensemble t-shirt et short de combat noir à motif rouge dégradé.",
+    image: "e1.jpeg",
+    sizes: ["Enfant 6-8 ans", "Enfant 10-12 ans", "S", "M", "L", "XL"]
+  },
+  {
+    name: "Ensemble t-shirt + short RWS blanc et orange",
+    category: "Kickboxing",
+    price: "150 DH",
+    description: "Ensemble t-shirt et short de combat blanc à motif orange et rouge dégradé.",
+    image: "e2.jpeg",
+    sizes: ["Enfant 6-8 ans", "Enfant 10-12 ans", "S", "M", "L", "XL"]
+  },
+    {
+    name: "Ensemble t-shirt + short de combat noir et jaune",
+    category: "Kickboxing",
+    price: "170 DH",
+    description: "Ensemble t-shirt gris et noir avec short noir, détails jaune fluo.",
+    image: "e3.jpeg",
+    sizes: ["Enfant 6-8 ans", "Enfant 10-12 ans", "S", "M", "L", "XL"]
+  },
+    {
+    name: "Ensemble t-shirt + short de combat bleu et rouge",
+    category: "Kickboxing",
+    price: "170 DH",
+    description: "Ensemble t-shirt et short bleu royal à motifs rouges et blancs, étoiles sur les épaules.",
+    image: "e4.jpeg",
+    sizes: ["Enfant 6-8 ans", "Enfant 10-12 ans", "S", "M", "L", "XL"]
+  },
+  {
+    name: "Ensemble t-shirt + short de combat blanc et bleu",
+    category: "Kickboxing",
+    price: "170 DH",
+    description: "Ensemble t-shirt et short blancs à rayures bleues et rouges, étoiles bleu marine sur les épaules.",
+    image: "e5.jpeg",
+    sizes: ["Enfant 6-8 ans", "Enfant 10-12 ans", "S", "M", "L", "XL"]
+  },
+  {
     name: "Protège-tibias et pieds Ghost Wolon rouge",
     category: "Kickboxing",
     price: "250 DH",
